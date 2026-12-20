@@ -14,3 +14,4 @@ __Pycache__/
 
 # notebook leftovers
 .ipynb_checkpoints/
+.pytest_cache/
