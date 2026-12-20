@@ -1,0 +1,17 @@
+# secrets
+.env
+
+# data files
+*.csv
+*.csv.gz
+*.parquet
+
+# python environment
+.venv/
+
+# python code
+__Pycache__/
+
+# notebook leftovers
+.ipynb_checkpoints/
+.pytest_cache/
