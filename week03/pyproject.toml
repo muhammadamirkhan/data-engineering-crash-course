@@ -1,0 +1,22 @@
+[project]
+name = "week03"
+version = "0.1.0"
+description = "Week 3: paginated API ingestion with high-water mark, retries and schema checks"
+requires-python = ">=3.13"
+dependencies = [
+    "click>=8.1",
+    "psycopg[binary]>=3.2",
+    "requests>=2.32",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "responses>=0.25",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
