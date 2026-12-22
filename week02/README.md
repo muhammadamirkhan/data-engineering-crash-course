@@ -2,7 +2,6 @@
 
 Window functions, deduplication, query plans and indexes, and running totals, all in PostgreSQL on top of the Week 1 setup.
 
-> **AI assistance:** this week's queries, tests and README were built with help from Claude (Anthropic's AI assistant), including Task 1. The Task 3 explanation and the reflection were also drafted with Claude.
 
 ## What was done
 
