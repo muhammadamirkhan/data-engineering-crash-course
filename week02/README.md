@@ -2,7 +2,7 @@
 
 Window functions, deduplication, query plans and indexes, and running totals, all in PostgreSQL on top of the Week 1 setup.
 
-> **AI assistance:** this week's queries, tests and README were built with help from Claude (Anthropic's AI assistant), including Task 1.
+> **AI assistance:** this week's queries, tests and README were built with help from Claude (Anthropic's AI assistant), including Task 1. The Task 3 explanation and the reflection were also drafted with Claude.
 
 ## What was done
 
@@ -97,4 +97,8 @@ The sum of `trips` over the month equals the January total for the half-open dat
 
 ## Reflection
 
-_To be written._
+- **Hard:** I fell behind schedule and used Claude to build this week's tasks, so I'm learning window functions and query plans by working back through finished code rather than writing them from scratch.
+- **Hard:** I didn't expect the LaGuardia filter to speed up so little after adding the index. It only made sense once I saw how many table blocks the matching rows were spread across.
+- **Differently:** finish the DataLemur lessons and the lab first, then write Task 1 myself before looking at any solution.
+- **Differently:** test each query on its edge cases (ties, days with no data, timestamp ranges) before trusting the output.
+- **Question for the mentor:** in production, how do you decide whether a column is worth indexing, given the extra storage and slower inserts?
