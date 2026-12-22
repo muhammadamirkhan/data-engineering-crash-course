@@ -1,0 +1,27 @@
+-- AFTER: CREATE INDEX idx_trips_pulocationid ON yellow_taxi_trips ("PULocationID");
+-- Query: SELECT tpep_pickup_datetime, trip_distance, total_amount
+--        FROM yellow_taxi_trips WHERE "PULocationID" = <value>;
+
+-- PULocationID = 138 (LaGuardia, about 17k rows)
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on yellow_taxi_trips  (cost=193.83..26450.04 rows=17213 width=24) (actual time=1.962..11.522 rows=16907 loops=1)
+   Recheck Cond: ("PULocationID" = 138)
+   Heap Blocks: exact=10420
+   ->  Bitmap Index Scan on idx_trips_pulocationid  (cost=0.00..189.53 rows=17213 width=0) (actual time=0.844..0.845 rows=16907 loops=1)
+         Index Cond: ("PULocationID" = 138)
+ Planning Time: 0.132 ms
+ Execution Time: 11.980 ms
+(7 rows)
+
+-- PULocationID = 1 (Newark, 53 rows)
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on yellow_taxi_trips  (cost=6.43..968.41 rows=259 width=24) (actual time=0.046..0.103 rows=53 loops=1)
+   Recheck Cond: ("PULocationID" = 1)
+   Heap Blocks: exact=45
+   ->  Bitmap Index Scan on idx_trips_pulocationid  (cost=0.00..6.37 rows=259 width=0) (actual time=0.038..0.038 rows=53 loops=1)
+         Index Cond: ("PULocationID" = 1)
+ Planning Time: 0.087 ms
+ Execution Time: 0.117 ms
+(7 rows)

@@ -1,0 +1,29 @@
+-- BEFORE: no index on PULocationID
+-- Query: SELECT tpep_pickup_datetime, trip_distance, total_amount
+--        FROM yellow_taxi_trips WHERE "PULocationID" = <value>;
+
+-- PULocationID = 138 (LaGuardia, about 17k rows)
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ Gather  (cost=1000.00..38618.99 rows=16848 width=24) (actual time=0.185..58.266 rows=16907 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   ->  Parallel Seq Scan on yellow_taxi_trips  (cost=0.00..35934.19 rows=7020 width=24) (actual time=0.012..51.112 rows=5636 loops=3)
+         Filter: ("PULocationID" = 138)
+         Rows Removed by Filter: 450953
+ Planning Time: 0.130 ms
+ Execution Time: 58.815 ms
+(8 rows)
+
+-- PULocationID = 1 (Newark, 53 rows)
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Gather  (cost=1000.00..36959.49 rows=253 width=24) (actual time=0.688..52.635 rows=53 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   ->  Parallel Seq Scan on yellow_taxi_trips  (cost=0.00..35934.19 rows=105 width=24) (actual time=1.093..47.400 rows=18 loops=3)
+         Filter: ("PULocationID" = 1)
+         Rows Removed by Filter: 456571
+ Planning Time: 0.057 ms
+ Execution Time: 52.659 ms
+(8 rows)

@@ -1,0 +1,15 @@
+[project]
+name = "week02"
+version = "0.1.0"
+description = "Week 2: advanced SQL (window functions, dedup, indexes)"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "psycopg[binary]>=3.2",
+    "pytest>=8.0",
+]
+
+[tool.uv]
+package = false
