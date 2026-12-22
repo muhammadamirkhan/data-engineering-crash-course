@@ -2,7 +2,6 @@
 
 A Python loader that reads every page of a campaigns API into Postgres. It loads only new records on later runs (high-water mark), retries temporary API failures with exponential backoff, and stops with a clear error when the API's schema changes.
 
-> **AI assistance:** this week's code, tests and README were built with help from Claude (Anthropic's AI assistant).
 
 ## What was done
 
