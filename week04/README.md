@@ -2,7 +2,6 @@
 
 An e-commerce star schema in Postgres: an order-line fact with date, product and customer dimensions, an SCD Type 2 customer dimension, and a promotions bridge that shows (and fixes) join fan-out.
 
-> **AI assistance:** this week's SQL, tests, ERD and README were built with help from Claude (Anthropic's AI assistant), including the Task 4 explanation and the reflection.
 
 ## What was done
 
